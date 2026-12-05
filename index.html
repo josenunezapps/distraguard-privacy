@@ -195,7 +195,7 @@
           <div>
             <h1>Política de privacidad</h1>
             <p class="updated">
-              DistraGuard · Última actualización: 24 de julio de 2026
+              DistraGuard · Última actualización: 5 de diciembre de 2026
             </p>
           </div>
         </div>
@@ -215,6 +215,13 @@
           canales, el Modo Enfoque, el ocultamiento individual de videos, la
           pausa temporal de las protecciones y el bloqueo de la configuración
           mediante contraseña.
+        </p>
+
+        <p>
+          Desde la versión 1.3.0 incluye además control parental: lista de
+          canales permitidos, horario permitido, límite diario de
+          reproducción, permisos temporales protegidos con contraseña y un
+          resumen diario.
         </p>
 
         <h2>Datos procesados</h2>
@@ -285,7 +292,58 @@
         <p>
           Si el usuario olvida la contraseña, puede restablecer DistraGuard.
           Este proceso elimina la contraseña, las configuraciones, las listas,
-          los videos ocultos y las estadísticas guardadas.
+          los videos ocultos, los datos del control parental y las
+          estadísticas guardadas.
+        </p>
+
+        <h2>Control parental</h2>
+
+        <p>
+          Cuando el usuario activa el control parental, DistraGuard guarda en
+          el dispositivo:
+        </p>
+
+        <ul>
+          <li>la lista de canales permitidos;</li>
+          <li>los días y la franja horaria permitidos;</li>
+          <li>el límite diario de minutos;</li>
+          <li>
+            el tiempo de reproducción de YouTube del día actual (fecha y
+            minutos acumulados), medido solo mientras se reproduce video o
+            audio;
+          </li>
+          <li>
+            un resumen diario con contadores de elementos filtrados, búsquedas
+            bloqueadas, bloqueos y permisos temporales usados;
+          </li>
+          <li>
+            los permisos temporales vigentes (duración y, si corresponde, el
+            identificador del video permitido).
+          </li>
+        </ul>
+
+        <p>
+          El tiempo de reproducción no incluye qué videos se vieron ni el
+          historial de navegación. Se reinicia cada día y no se envía a ningún
+          servidor.
+        </p>
+
+        <p>
+          Los permisos temporales se autorizan con la contraseña del candado
+          en una ventana propia de la extensión, que YouTube no puede leer.
+        </p>
+
+        <h2>Consultas a YouTube</h2>
+
+        <p>
+          Para saber a qué canal pertenece un video o un Short cuando YouTube
+          no lo muestra en la página, DistraGuard puede consultar el servicio
+          público oEmbed de YouTube
+          (<code>https://www.youtube.com/oembed</code>) enviando solo el
+          identificador del video. La consulta se hace sin cookies ni datos de
+          la cuenta y va únicamente a YouTube, no a servidores del
+          desarrollador. El resultado (el nombre del canal) se guarda
+          temporalmente para no repetir la consulta.
         </p>
 
         <h2>Almacenamiento</h2>
@@ -304,6 +362,17 @@
           Las estadísticas, los videos ocultos, el estado del candado y el
           verificador de la contraseña se guardan mediante
           <code>chrome.storage.local</code>.
+        </p>
+
+        <p>
+          La configuración del control parental se guarda mediante
+          <code>chrome.storage.sync</code>. El tiempo de reproducción del día,
+          el resumen diario y los permisos temporales se guardan mediante
+          <code>chrome.storage.local</code>. Algunos datos técnicos
+          transitorios, como el límite de intentos de contraseña y las
+          autorizaciones pendientes, se guardan mediante
+          <code>chrome.storage.session</code> y se borran al cerrar el
+          navegador.
         </p>
 
         <p>
@@ -375,16 +444,18 @@
 
         <p>
           Se utiliza para conservar las configuraciones, listas, videos
-          ocultos, estadísticas, estado del candado y datos derivados de la
-          contraseña.
+          ocultos, estadísticas, estado del candado, datos derivados de la
+          contraseña y la configuración y el tiempo de uso del control
+          parental.
         </p>
 
         <h3>Acceso a <code>https://www.youtube.com/*</code></h3>
 
         <p>
           Se utiliza exclusivamente para analizar la interfaz visible de
-          YouTube y aplicar los bloqueos, ocultamientos y protecciones
-          seleccionados por el usuario.
+          YouTube, aplicar los bloqueos, ocultamientos y protecciones
+          seleccionados por el usuario y consultar el servicio oEmbed de
+          YouTube descrito más arriba.
         </p>
 
         <p>
@@ -404,6 +475,10 @@
           <li>quitar canales bloqueados;</li>
           <li>mostrar todos los videos ocultos;</li>
           <li>reiniciar estadísticas;</li>
+          <li>
+            quitar canales permitidos y desactivar el horario o el límite
+            diario;
+          </li>
           <li>
             restablecer completamente la extensión si olvidó la contraseña.
           </li>
